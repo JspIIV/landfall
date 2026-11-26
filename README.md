@@ -10,7 +10,13 @@ An agent pays across chains through LI.FI and the other side says the money neve
 only record of what happened is LI.FI's status page, and nothing on chain can read it, so a contract that waits on a
 cross-chain payment has to take somebody's word. Landfall turns that record into a ruling other contracts can gate on.
 
-- **The court (GenLayer Bradbury):** [`0x2636B27D28c52Ae2F578DACA201E7c9d70318006`](https://scan.bradbury.genlayer.com/address/0x2636B27D28c52Ae2F578DACA201E7c9d70318006)
+- **The court (GenLayer Bradbury):** [`0x020892a266DbF5c06609F76D3b0589B1F4BaDd59`](https://scan.bradbury.genlayer.com/address/0x020892a266DbF5c06609F76D3b0589B1F4BaDd59)
+- **Moved to Bradbury Phase 3 on 2026-11-26.** GenLayer moved its testnet to Phase 3 on 2026-11-25, and courts on Phase 2
+  can no longer give new rulings. The court was deployed again with the same code (only the runner line changed) and
+  proven again. The Phase 2 address is kept in `deployment.json` (`previous`), its proof in `results/phase2/`.
+  On the way, BSC's second RPC changed: publicnode began refusing receipts older than a few days without a paid token,
+  so a BSC refund could no longer be read. It is now Bware Labs' public endpoint; the first Phase 3 court is kept in
+  `previous` and `results/phase3_first/`.
 - **Skill:** [`SKILL.md`](SKILL.md)
 
 ```text
@@ -59,12 +65,12 @@ Chains read: Ethereum, Optimism, BSC, Polygon, Base and Arbitrum, each through t
 
 | Case | Source tx | Court (Bradbury) | Verdict |
 |---|---|---|---|
-| Base to Arbitrum USDC, via Layerswap | [`0xfdd076c9`](https://basescan.org/tx/0xfdd076c93d0659d442df7f707f722eac6554c911f3773ca0a5ad3338a93c2355) | [`0xcd3d0b4c`](https://scan.bradbury.genlayer.com/tx/0xcd3d0b4ccecbdb9cefff82d90d2f0aebab82b6423b09d4fba6beec91c18513f7) | **DELIVERED**: 5.108719 USDC against a 5.059658 minimum |
-| BSC to Ethereum USDT, via LI.FI Intents | [`0xe8aaa651`](https://bscscan.com/tx/0xe8aaa65155d5093fd722f1e9499769ce476ca8bc87734eef520f07629394d06c) | [`0xc64ef699`](https://scan.bradbury.genlayer.com/tx/0xc64ef699b66bb8228059acc1673ce751c984d572651d5a4fdeca1d82cc67efac) | **DELIVERED**: 501.013527 USDT against a 496.003392 minimum |
-| a BSC transfer LI.FI refunded | [`0x27d72c6c`](https://bscscan.com/tx/0x27d72c6c1340e950869188846f8c5a67dc7bd341c4c23289dfe9db1953e115f9) | [`0x302a4e7e`](https://scan.bradbury.genlayer.com/tx/0x302a4e7e57d8457019c50ad1d1116314bdf2e3ff55d2602d215850fd636fc88e) | **REFUNDED**: the refund receipt pays the sender back |
-| a hash LI.FI never saw | | [`0x107f488c`](https://scan.bradbury.genlayer.com/tx/0x107f488c9873a6fb84b042900e9fb0abf4db5cd7f26bc42978ed669efd534d70) | nothing stored |
-| a LI.FI transaction id, answered with a transfer it did not start | | [`0x37ce081e`](https://scan.bradbury.genlayer.com/tx/0x37ce081e860608d252031e453cc25666d47c41e35739bec75c4f1ee348fd4852) | nothing stored |
-| asking again about a ruled transfer | | [`0x3cb794c7`](https://scan.bradbury.genlayer.com/tx/0x3cb794c7a6910a76b4c9de6f8fc5b35f067459948de49b49d0aef655674cd673) | the ruling stays as it was |
+| Base to Arbitrum USDC, via Layerswap | [`0xfdd076c9`](https://basescan.org/tx/0xfdd076c93d0659d442df7f707f722eac6554c911f3773ca0a5ad3338a93c2355) | [`0xd2b0e923`](https://scan.bradbury.genlayer.com/tx/0xd2b0e923c4c64222b2de63305d89b5492b520da6ed11138646a6d4b4b8bd1c0f) | **DELIVERED**: 5.108719 USDC against a 5.059658 minimum |
+| BSC to Ethereum USDT, via LI.FI Intents | [`0xe8aaa651`](https://bscscan.com/tx/0xe8aaa65155d5093fd722f1e9499769ce476ca8bc87734eef520f07629394d06c) | [`0xdee6a3e1`](https://scan.bradbury.genlayer.com/tx/0xdee6a3e174bc0f3b138e5d3b076b422ef98d4503641ba3890fab6b60637fa779) | **DELIVERED**: 501.013527 USDT against a 496.003392 minimum |
+| a BSC transfer LI.FI refunded | [`0x27d72c6c`](https://bscscan.com/tx/0x27d72c6c1340e950869188846f8c5a67dc7bd341c4c23289dfe9db1953e115f9) | [`0x59e7c5ca`](https://scan.bradbury.genlayer.com/tx/0x59e7c5ca6b626b17643de64483f78392448bcea7954b3c85b74be0c8874b5a70) | **REFUNDED**: the refund receipt pays the sender back |
+| a hash LI.FI never saw | | [`0x2e1d1edc`](https://scan.bradbury.genlayer.com/tx/0x2e1d1edc21c581c456ecc21bef2104c660e1c9e8947f933225593c36f8d46b2c) | nothing stored |
+| a LI.FI transaction id, answered with a transfer it did not start | | [`0xdb765d9a`](https://scan.bradbury.genlayer.com/tx/0xdb765d9a031adf3c874e1e8daa2dfc0d4153cbdb435891404e3a5be538dbede6) | nothing stored |
+| asking again about a ruled transfer | | [`0x8e9a1978`](https://scan.bradbury.genlayer.com/tx/0x8e9a1978a8fadffee1e7d403957ee391ffae049084327a017615a7e9a641a65e) | the ruling stays as it was |
 
 Around them: `delivered()` is true for the DELIVERED transfer and false for the refunded one and for one never ruled;
 the ruling records LI.FI's quoted minimum, what arrived and both RPCs it read; it carries an evidence digest; and the

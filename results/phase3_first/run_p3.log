@@ -1,0 +1,25 @@
+Landfall, proven on GenLayer Bradbury with real mainnet LI.FI transfers
+  court 0xB0AA3461a2cAdE4364eddd1fd13c0b2143bfA365 | asked by pchg 0xbdb591cddd787956a4fb17a8f4c325366525efd2 | the promise: LI.FI's status record; the delivery: two RPCs per chain
+
+rulings
+  PASS  Base -> Arbitrum USDC via Layerswap: DELIVERED, wanted DELIVERED | The recipient received 5108719 of the quoted token, at least the 5059658 LI.FI quoted as the minimum.
+  PASS  BSC -> Ethereum USDT via LI.FI Intents: DELIVERED, wanted DELIVERED | The recipient received 501013527 of the quoted token, at least the 496003392 LI.FI quoted as the minimum.
+    REFUNDED_BSC: no ruling stored yet (ACCEPTED); asking again
+  FAIL  a BSC transfer LI.FI refunded: undefined, wanted REFUNDED
+
+no ruling where there is nothing to rule on
+  PASS  a hash LI.FI never saw: nothing stored | round ACCEPTED FINISHED_WITH_RETURN
+  PASS  a LI.FI transaction id, which LI.FI answers with a transfer this hash did not start: nothing stored | round ACCEPTED FINISHED_WITH_RETURN
+
+reads other contracts gate on
+  PASS  delivered() is true for a DELIVERED transfer
+  PASS  delivered() is false for a REFUNDED transfer
+  PASS  delivered() is false for a transfer never ruled
+  PASS  the ruling records LI.FI's quoted minimum, what arrived, and both RPCs it read | min 5059658, received 5108719, https://arb1.arbitrum.io/rpc + https://arbitrum.drpc.org
+  PASS  the ruling carries an evidence digest anyone can recompute
+
+a final ruling is never changed
+  PASS  asking again about a ruled transfer leaves the ruling as it was
+  FAIL  the court lists exactly the three rulings | DELIVERED, DELIVERED
+
+10/12 checks passed

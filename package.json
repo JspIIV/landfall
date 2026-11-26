@@ -5,7 +5,16 @@
   "version": "1.0.0",
   "description": "Landfall: Internet Court rulings on LI.FI cross-chain transfers. Give it the hash that started a transfer; it holds LI.FI's own quote against the destination chain's receipt, read from two independent RPCs, and rules DELIVERED, SHORT, WRONG_TOKEN, REFUNDED or NOT_DELIVERED",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/JspIIV/landfall.git" },
-  "scripts": { "test": "python tests/landfall_rules.py", "test:live": "python tests/landfall_rules.py --live" },
-  "dependencies": { "genlayer-js": "2.0.0-rc.2" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JspIIV/landfall.git"
+  },
+  "scripts": {
+    "test": "python tests/landfall_rules.py",
+    "test:live": "python tests/landfall_rules.py --live"
+  },
+  "dependencies": {
+    "ethers": "^6.17.0",
+    "genlayer-js": "^2.1.0"
+  }
 }

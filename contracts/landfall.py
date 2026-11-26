@@ -1,5 +1,5 @@
-# v0.3.0
-# { "Depends": "py-genlayer:babwp9t37jw9g4j2bccgn14g6x7x9s1f7dsmh7emvz735pz4zxa0" }
+# v0.4.0
+# { "Depends": "py-genlayer:kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0" }
 """Landfall: Internet Court rulings on LI.FI cross-chain transfers.
 
 An agent pays across chains through LI.FI and the other side says the money never arrived, or arrived short. Today the
@@ -38,7 +38,7 @@ LIFI_STATUS = "https://li.quest/v1/status?txHash="
 CHAINS = {
     1: ("ethereum", "https://ethereum-rpc.publicnode.com", "https://eth.drpc.org"),
     10: ("optimism", "https://mainnet.optimism.io", "https://optimism.drpc.org"),
-    56: ("bsc", "https://bsc-dataseed.bnbchain.org", "https://bsc-rpc.publicnode.com"),
+    56: ("bsc", "https://bsc-dataseed.bnbchain.org", "https://bsc-mainnet.public.blastapi.io"),
     137: ("polygon", "https://polygon.drpc.org", "https://1rpc.io/matic"),
     8453: ("base", "https://mainnet.base.org", "https://base.drpc.org"),
     42161: ("arbitrum", "https://arb1.arbitrum.io/rpc", "https://arbitrum.drpc.org"),

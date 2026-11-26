@@ -1,5 +1,5 @@
 {
-  "court": "0x2636B27D28c52Ae2F578DACA201E7c9d70318006",
+  "court": "0x020892a266DbF5c06609F76D3b0589B1F4BaDd59",
   "checks": [
     {
       "label": "Base -> Arbitrum USDC via Layerswap: DELIVERED, wanted DELIVERED",
@@ -79,7 +79,7 @@
       "verdict": "DELIVERED",
       "why": "The recipient received 5108719 of the quoted token, at least the 5059658 LI.FI quoted as the minimum.",
       "tx": "0xfdd076c93d0659d442df7f707f722eac6554c911f3773ca0a5ad3338a93c2355",
-      "ruled_at": 1795176019,
+      "ruled_at": 1795711607,
       "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
       "sources": {
         "promise": "https://li.quest/v1/status?txHash=0xfdd076c93d0659d442df7f707f722eac6554c911f3773ca0a5ad3338a93c2355",
@@ -105,7 +105,7 @@
       "verdict": "DELIVERED",
       "why": "The recipient received 501013527 of the quoted token, at least the 496003392 LI.FI quoted as the minimum.",
       "tx": "0xe8aaa65155d5093fd722f1e9499769ce476ca8bc87734eef520f07629394d06c",
-      "ruled_at": 1795176064,
+      "ruled_at": 1795711622,
       "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
       "sources": {
         "promise": "https://li.quest/v1/status?txHash=0xe8aaa65155d5093fd722f1e9499769ce476ca8bc87734eef520f07629394d06c",
@@ -130,13 +130,13 @@
       "verdict": "REFUNDED",
       "why": "LI.FI refunded the transfer and the refund receipt shows 5209866123208311064 paid back to the sender.",
       "tx": "0x27d72c6c1340e950869188846f8c5a67dc7bd341c4c23289dfe9db1953e115f9",
-      "ruled_at": 1795176109,
+      "ruled_at": 1795711636,
       "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
       "sources": {
         "promise": "https://li.quest/v1/status?txHash=0x27d72c6c1340e950869188846f8c5a67dc7bd341c4c23289dfe9db1953e115f9",
         "delivery": [
           "https://bsc-dataseed.bnbchain.org",
-          "https://bsc-rpc.publicnode.com"
+          "https://bsc-mainnet.public.blastapi.io"
         ]
       }
     }
@@ -144,32 +144,32 @@
   "txs": [
     {
       "label": "rule DELIVERED_BASE_ARB",
-      "hash": "0xcd3d0b4ccecbdb9cefff82d90d2f0aebab82b6423b09d4fba6beec91c18513f7"
+      "hash": "0xd2b0e923c4c64222b2de63305d89b5492b520da6ed11138646a6d4b4b8bd1c0f"
     },
     {
       "label": "rule DELIVERED_BSC_ETH",
-      "hash": "0xc64ef699b66bb8228059acc1673ce751c984d572651d5a4fdeca1d82cc67efac"
+      "hash": "0xdee6a3e174bc0f3b138e5d3b076b422ef98d4503641ba3890fab6b60637fa779"
     },
     {
       "label": "rule REFUNDED_BSC",
-      "hash": "0x302a4e7e57d8457019c50ad1d1116314bdf2e3ff55d2602d215850fd636fc88e"
+      "hash": "0x59e7c5ca6b626b17643de64483f78392448bcea7954b3c85b74be0c8874b5a70"
     },
     {
       "label": "rule UNKNOWN",
-      "hash": "0x107f488c9873a6fb84b042900e9fb0abf4db5cd7f26bc42978ed669efd534d70"
+      "hash": "0x2e1d1edc21c581c456ecc21bef2104c660e1c9e8947f933225593c36f8d46b2c"
     },
     {
       "label": "rule FOREIGN",
-      "hash": "0x37ce081e860608d252031e453cc25666d47c41e35739bec75c4f1ee348fd4852"
+      "hash": "0xdb765d9a031adf3c874e1e8daa2dfc0d4153cbdb435891404e3a5be538dbede6"
     },
     {
       "label": "rule again",
-      "hash": "0x3cb794c7a6910a76b4c9de6f8fc5b35f067459948de49b49d0aef655674cd673"
+      "hash": "0x8e9a1978a8fadffee1e7d403957ee391ffae049084327a017615a7e9a641a65e"
     }
   ],
   "transcript": [
     "Landfall, proven on GenLayer Bradbury with real mainnet LI.FI transfers",
-    "  court 0x2636B27D28c52Ae2F578DACA201E7c9d70318006 | asked by pchg 0xbdb591cddd787956a4fb17a8f4c325366525efd2 | the promise: LI.FI's status record; the delivery: two RPCs per chain",
+    "  court 0x020892a266DbF5c06609F76D3b0589B1F4BaDd59 | asked by pchg 0xbdb591cddd787956a4fb17a8f4c325366525efd2 | the promise: LI.FI's status record; the delivery: two RPCs per chain",
     "\nrulings",
     "  PASS  Base -> Arbitrum USDC via Layerswap: DELIVERED, wanted DELIVERED | The recipient received 5108719 of the quoted token, at least the 5059658 LI.FI quoted as the minimum.",
     "  PASS  BSC -> Ethereum USDT via LI.FI Intents: DELIVERED, wanted DELIVERED | The recipient received 501013527 of the quoted token, at least the 496003392 LI.FI quoted as the minimum.",

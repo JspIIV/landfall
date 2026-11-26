@@ -1,8 +1,20 @@
 {
-  "network": "genlayer testnet bradbury phase 2",
-  "address": "0x2636B27D28c52Ae2F578DACA201E7c9d70318006",
-  "tx": "0xaa85bbbca60d5d31ce727764cb6813c3200ac314b89f5c584166a43beb146aef",
+  "network": "genlayer testnet bradbury phase 3",
+  "address": "0x020892a266DbF5c06609F76D3b0589B1F4BaDd59",
+  "tx": "0x75eef27154c032fe502e639793191ac610c9139c9b0683c48370f9693dfd2119",
   "deployer": "0xBdB591cDdd787956a4fB17a8f4C325366525EfD2",
-  "deployed_at": "2026-11-20T12:00:14.239Z",
-  "explorer": "https://scan.bradbury.genlayer.com/address/0x2636B27D28c52Ae2F578DACA201E7c9d70318006"
+  "deployed_at": "2026-11-26T16:46:36.826Z",
+  "explorer": "https://scan.bradbury.genlayer.com/address/0x020892a266DbF5c06609F76D3b0589B1F4BaDd59",
+  "previous": [
+    {
+      "network": "genlayer testnet bradbury phase 2",
+      "address": "0x2636B27D28c52Ae2F578DACA201E7c9d70318006",
+      "why_replaced": "Bradbury moved to Phase 3 on 2026-11-25 and Phase 2 courts give no new rulings; deployed again with the same code, only the runner line changed"
+    },
+    {
+      "network": "genlayer testnet bradbury phase 3",
+      "address": "0xB0AA3461a2cAdE4364eddd1fd13c0b2143bfA365",
+      "why_replaced": "its second BSC RPC (publicnode) began refusing receipts older than a few days without a paid token, so a refund on BSC could no longer be read; replaced by Bware Labs' public endpoint"
+    }
+  ]
 }
