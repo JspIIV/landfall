@@ -17,6 +17,11 @@ cross-chain payment has to take somebody's word. Landfall turns that record into
   On the way, BSC's second RPC changed: publicnode began refusing receipts older than a few days without a paid token,
   so a BSC refund could no longer be read. It is now Bware Labs' public endpoint; the first Phase 3 court is kept in
   `previous` and `results/phase3_first/`.
+- **Every stored field bound, 2026-12-04.** The court before this one (`0x020892a2...`) had its validators compare only
+  the verdict and the evidence digest, so a leader could keep both while changing `received`, `promised_min` or the
+  recipient. Validators now compare the whole ruling with their own reading, the digest covers every field, and the
+  contract checks the agreed ruling against it before storing. It was deployed again and proven again; the earlier
+  court and its proof are kept in `previous` and `results/before_binding/`.
 - **Skill:** [`SKILL.md`](SKILL.md)
 
 ```text
