@@ -231,11 +231,11 @@ def judge(lifi: dict, first, second) -> dict:
     return dict(base, verdict=NOT_DELIVERED, why="LI.FI reports a delivery, but the receiving transaction pays the recipient nothing.")
 
 
-def evidence(tx: str, lifi: dict, got: dict) -> str:
-    """A digest of what the round agreed: anyone can recompute it from LI.FI and the two chains."""
-    line = "|".join([tx, got.get("verdict", ""), lifi.get("status", ""), lifi.get("substatus", ""), str(got.get("chain", "")),
-                     got.get("token", ""), got.get("to", ""), got.get("received", ""), got.get("promised_min", ""), got.get("receiving_tx", "")])
-    return hashlib.sha256(line.encode("utf-8")).hexdigest()
+def evidence(tx: str, got: dict) -> str:
+    """A digest of the whole ruling, every field but the digest itself: anyone can recompute it from the stored ruling,
+    and from LI.FI and the two chains."""
+    body = {k: v for k, v in got.items() if k != "evidence"}
+    return hashlib.sha256(json.dumps({"tx": tx, "ruling": body}, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
 def check(tx: str) -> dict:
@@ -254,7 +254,7 @@ def check(tx: str) -> dict:
     got["tool"] = lifi.get("tool", "")
     got["symbol"] = lifi.get("symbol", "")
     got["decimals"] = lifi.get("decimals", -1)
-    got["evidence"] = evidence(tx, lifi, got)
+    got["evidence"] = evidence(tx, got)
     return got
 
 
@@ -281,11 +281,16 @@ class Landfall(gl.contract.Contract):
         def agree(leaders_res) -> bool:
             if not isinstance(leaders_res, gl.vm.Return) or not isinstance(leaders_res.calldata, dict):
                 return False
-            mine, theirs = check(tx), leaders_res.calldata
-            return all(mine.get(k) == theirs.get(k) for k in ("verdict", "evidence"))
+            # Every field of a ruling is read from LI.FI and the chain and computed in code, so a validator checks all
+            # of them against its own reading: the recipient, the token, the amount received, the quoted minimum and
+            # the reason, not only the verdict. A leader that keeps the right verdict and digest but changes any of
+            # them is voted down.
+            return check(tx) == leaders_res.calldata
 
         got = gl.vm.run_nondet(lead, agree)
         verdict = str(got.get("verdict", "")) if isinstance(got, dict) else ""
+        if verdict in FINAL and got.get("evidence") != evidence(tx, got):
+            return json.dumps({"ok": False, "verdict": UNREADABLE, "error": "the agreed ruling does not match its own digest; nothing changed."})
         if verdict not in FINAL:
             if verdict in (PENDING, UNCHECKABLE, SPLIT):
                 return json.dumps({"ok": False, "verdict": verdict, "error": str(got.get("why", "")) + " Nothing changed; ask again later."})

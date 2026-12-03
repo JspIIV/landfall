@@ -1,0 +1,224 @@
+{
+  "transcript": [
+    "Landfall, proven on GenLayer Bradbury with real mainnet LI.FI transfers",
+    "  court 0x020892a266DbF5c06609F76D3b0589B1F4BaDd59 | asked by pchg 0xbdb591cddd787956a4fb17a8f4c325366525efd2 | the promise: LI.FI's status record; the delivery: two RPCs per chain",
+    "\nrulings",
+    "  PASS  Base -> Arbitrum USDC via Layerswap: DELIVERED, wanted DELIVERED | The recipient received 5108719 of the quoted token, at least the 5059658 LI.FI quoted as the minimum.",
+    "  PASS  BSC -> Ethereum USDT via LI.FI Intents: DELIVERED, wanted DELIVERED | The recipient received 501013527 of the quoted token, at least the 496003392 LI.FI quoted as the minimum.",
+    "  PASS  a BSC transfer LI.FI refunded: REFUNDED, wanted REFUNDED | LI.FI refunded the transfer and the refund receipt shows 5209866123208311064 paid back to the sender.",
+    "\nno ruling where there is nothing to rule on",
+    "  PASS  a hash LI.FI never saw: nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "  PASS  a LI.FI transaction id, which LI.FI answers with a transfer this hash did not start: nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "\nreads other contracts gate on",
+    "  PASS  delivered() is true for a DELIVERED transfer",
+    "  PASS  delivered() is false for a REFUNDED transfer",
+    "  PASS  delivered() is false for a transfer never ruled",
+    "  PASS  the ruling records LI.FI's quoted minimum, what arrived, and both RPCs it read | min 5059658, received 5108719, https://arb1.arbitrum.io/rpc + https://arbitrum.drpc.org",
+    "  PASS  the ruling carries an evidence digest anyone can recompute",
+    "\na final ruling is never changed",
+    "  PASS  asking again about a ruled transfer leaves the ruling as it was",
+    "  PASS  the court lists exactly the three rulings | REFUNDED, DELIVERED, DELIVERED",
+    "\n12/12 checks passed"
+  ],
+  "checks": [
+    {
+      "label": "Base -> Arbitrum USDC via Layerswap: DELIVERED, wanted DELIVERED",
+      "ok": true,
+      "detail": "The recipient received 5108719 of the quoted token, at least the 5059658 LI.FI quoted as the minimum."
+    },
+    {
+      "label": "BSC -> Ethereum USDT via LI.FI Intents: DELIVERED, wanted DELIVERED",
+      "ok": true,
+      "detail": "The recipient received 501013527 of the quoted token, at least the 496003392 LI.FI quoted as the minimum."
+    },
+    {
+      "label": "a BSC transfer LI.FI refunded: REFUNDED, wanted REFUNDED",
+      "ok": true,
+      "detail": "LI.FI refunded the transfer and the refund receipt shows 5209866123208311064 paid back to the sender."
+    },
+    {
+      "label": "a hash LI.FI never saw: nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "a LI.FI transaction id, which LI.FI answers with a transfer this hash did not start: nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "delivered() is true for a DELIVERED transfer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "delivered() is false for a REFUNDED transfer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "delivered() is false for a transfer never ruled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "the ruling records LI.FI's quoted minimum, what arrived, and both RPCs it read",
+      "ok": true,
+      "detail": "min 5059658, received 5108719, https://arb1.arbitrum.io/rpc + https://arbitrum.drpc.org"
+    },
+    {
+      "label": "the ruling carries an evidence digest anyone can recompute",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "asking again about a ruled transfer leaves the ruling as it was",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "the court lists exactly the three rulings",
+      "ok": true,
+      "detail": "REFUNDED, DELIVERED, DELIVERED"
+    }
+  ],
+  "txs": [
+    {
+      "label": "rule DELIVERED_BASE_ARB",
+      "hash": "0xd2b0e923c4c64222b2de63305d89b5492b520da6ed11138646a6d4b4b8bd1c0f"
+    },
+    {
+      "label": "rule DELIVERED_BSC_ETH",
+      "hash": "0xdee6a3e174bc0f3b138e5d3b076b422ef98d4503641ba3890fab6b60637fa779"
+    },
+    {
+      "label": "rule REFUNDED_BSC",
+      "hash": "0x59e7c5ca6b626b17643de64483f78392448bcea7954b3c85b74be0c8874b5a70"
+    },
+    {
+      "label": "rule UNKNOWN",
+      "hash": "0x2e1d1edc21c581c456ecc21bef2104c660e1c9e8947f933225593c36f8d46b2c"
+    },
+    {
+      "label": "rule FOREIGN",
+      "hash": "0xdb765d9a031adf3c874e1e8daa2dfc0d4153cbdb435891404e3a5be538dbede6"
+    },
+    {
+      "label": "rule again",
+      "hash": "0x8e9a1978a8fadffee1e7d403957ee391ffae049084327a017615a7e9a641a65e"
+    }
+  ],
+  "DELIVERED_BASE_ARB": {
+    "hash": "0xd2b0e923c4c64222b2de63305d89b5492b520da6ed11138646a6d4b4b8bd1c0f",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "verdict": {
+      "chain": 42161,
+      "decimals": 6,
+      "evidence": "dc2f215028650677cf87ffbae85fe39d7c1b087e6a62ce10f0c5fb032b03bd9d",
+      "lifi_status": "DONE",
+      "lifi_substatus": "COMPLETED",
+      "promised_min": "5059658",
+      "received": "5108719",
+      "receiving_tx": "0x2b30c64388169d1aa6d8e8dcd9a36224ecfbc6e07953e2a804b6c747a4878977",
+      "symbol": "USDC",
+      "to": "0x42f50744fabf5e2873bba98234e78b11480fdee8",
+      "token": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+      "tool": "layerswap",
+      "verdict": "DELIVERED",
+      "why": "The recipient received 5108719 of the quoted token, at least the 5059658 LI.FI quoted as the minimum.",
+      "tx": "0xfdd076c93d0659d442df7f707f722eac6554c911f3773ca0a5ad3338a93c2355",
+      "ruled_at": 1795711607,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": {
+        "promise": "https://li.quest/v1/status?txHash=0xfdd076c93d0659d442df7f707f722eac6554c911f3773ca0a5ad3338a93c2355",
+        "delivery": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arbitrum.drpc.org"
+        ]
+      }
+    },
+    "final": true
+  },
+  "DELIVERED_BSC_ETH": {
+    "hash": "0xdee6a3e174bc0f3b138e5d3b076b422ef98d4503641ba3890fab6b60637fa779",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "verdict": {
+      "chain": 1,
+      "decimals": 6,
+      "evidence": "d3b6d9c114c40eb5aec094e6262e704ed943cfede55cf696222d7179cb461fa3",
+      "lifi_status": "DONE",
+      "lifi_substatus": "COMPLETED",
+      "promised_min": "496003392",
+      "received": "501013527",
+      "receiving_tx": "0x51302914e9343f3f44e76d3a11bec31e033199bff233ba2ae1e22e9ec31f0c95",
+      "symbol": "USDT",
+      "to": "0xb2f846b7178c969ec87a4d068848408acfef6f74",
+      "token": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "tool": "lifiIntents",
+      "verdict": "DELIVERED",
+      "why": "The recipient received 501013527 of the quoted token, at least the 496003392 LI.FI quoted as the minimum.",
+      "tx": "0xe8aaa65155d5093fd722f1e9499769ce476ca8bc87734eef520f07629394d06c",
+      "ruled_at": 1795711622,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": {
+        "promise": "https://li.quest/v1/status?txHash=0xe8aaa65155d5093fd722f1e9499769ce476ca8bc87734eef520f07629394d06c",
+        "delivery": [
+          "https://ethereum-rpc.publicnode.com",
+          "https://eth.drpc.org"
+        ]
+      }
+    },
+    "final": true
+  },
+  "REFUNDED_BSC": {
+    "hash": "0x59e7c5ca6b626b17643de64483f78392448bcea7954b3c85b74be0c8874b5a70",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "verdict": {
+      "chain": 56,
+      "decimals": 18,
+      "evidence": "f07c8d93049965d732dbad808332e7c59b1b7ce71d9658187014ea4e9051fc23",
+      "lifi_status": "DONE",
+      "lifi_substatus": "REFUNDED",
+      "received": "5209866123208311064",
+      "receiving_tx": "0x00de440d2861e1d8716cef3a5660a34da03f7150e9e03bd444d4508f77c866d5",
+      "symbol": "PROS",
+      "to": "0x05df62bee6925f0e0692c47e0fb63061f08c26a0",
+      "token": "0x55d398326f99059ff775485246999027b3197955",
+      "tool": "lifiIntents",
+      "verdict": "REFUNDED",
+      "why": "LI.FI refunded the transfer and the refund receipt shows 5209866123208311064 paid back to the sender.",
+      "tx": "0x27d72c6c1340e950869188846f8c5a67dc7bd341c4c23289dfe9db1953e115f9",
+      "ruled_at": 1795711636,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": {
+        "promise": "https://li.quest/v1/status?txHash=0x27d72c6c1340e950869188846f8c5a67dc7bd341c4c23289dfe9db1953e115f9",
+        "delivery": [
+          "https://bsc-dataseed.bnbchain.org",
+          "https://bsc-mainnet.public.blastapi.io"
+        ]
+      }
+    },
+    "final": true
+  },
+  "UNKNOWN": {
+    "hash": "0x2e1d1edc21c581c456ecc21bef2104c660e1c9e8947f933225593c36f8d46b2c",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "verdict": {
+      "exists": false
+    },
+    "final": true
+  },
+  "FOREIGN": {
+    "hash": "0xdb765d9a031adf3c874e1e8daa2dfc0d4153cbdb435891404e3a5be538dbede6",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "verdict": {
+      "exists": false
+    },
+    "final": true
+  }
+}

@@ -9,7 +9,7 @@ description: Get an Internet Court ruling on whether a LI.FI cross-chain transfe
 
 | Contract | Address | Source |
 |---|---|---|
-| Landfall (Intelligent Contract, the court) | `0x020892a266DbF5c06609F76D3b0589B1F4BaDd59` | `contracts/landfall.py` |
+| Landfall (Intelligent Contract, the court) | `0x4ADBbA94778Dc2eee200021300fCD405b9CBa391` | `contracts/landfall.py` |
 
 RPC: `https://rpc.bradbury.genlayer.com` (genlayer-js 2.1.0; reads only, sends go to `https://rpc.testnet-chain.genlayer.com`). A ruling is final about half an hour after its round. Explorer: `https://scan.bradbury.genlayer.com`.
 

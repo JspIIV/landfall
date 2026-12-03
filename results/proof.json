@@ -1,5 +1,5 @@
 {
-  "court": "0x020892a266DbF5c06609F76D3b0589B1F4BaDd59",
+  "court": "0x4ADBbA94778Dc2eee200021300fCD405b9CBa391",
   "checks": [
     {
       "label": "Base -> Arbitrum USDC via Layerswap: DELIVERED, wanted DELIVERED",
@@ -66,7 +66,7 @@
     "DELIVERED_BASE_ARB": {
       "chain": 42161,
       "decimals": 6,
-      "evidence": "dc2f215028650677cf87ffbae85fe39d7c1b087e6a62ce10f0c5fb032b03bd9d",
+      "evidence": "73b3353e41e6e04cae6be227aa2c8c7b928ac118bacde8d22d0fdf8de7e1792d",
       "lifi_status": "DONE",
       "lifi_substatus": "COMPLETED",
       "promised_min": "5059658",
@@ -79,7 +79,7 @@
       "verdict": "DELIVERED",
       "why": "The recipient received 5108719 of the quoted token, at least the 5059658 LI.FI quoted as the minimum.",
       "tx": "0xfdd076c93d0659d442df7f707f722eac6554c911f3773ca0a5ad3338a93c2355",
-      "ruled_at": 1795711607,
+      "ruled_at": 1796334084,
       "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
       "sources": {
         "promise": "https://li.quest/v1/status?txHash=0xfdd076c93d0659d442df7f707f722eac6554c911f3773ca0a5ad3338a93c2355",
@@ -92,7 +92,7 @@
     "DELIVERED_BSC_ETH": {
       "chain": 1,
       "decimals": 6,
-      "evidence": "d3b6d9c114c40eb5aec094e6262e704ed943cfede55cf696222d7179cb461fa3",
+      "evidence": "1847def7001f43dbd209bea6917c1722facb449d564d364ce2692c154725d98e",
       "lifi_status": "DONE",
       "lifi_substatus": "COMPLETED",
       "promised_min": "496003392",
@@ -105,7 +105,7 @@
       "verdict": "DELIVERED",
       "why": "The recipient received 501013527 of the quoted token, at least the 496003392 LI.FI quoted as the minimum.",
       "tx": "0xe8aaa65155d5093fd722f1e9499769ce476ca8bc87734eef520f07629394d06c",
-      "ruled_at": 1795711622,
+      "ruled_at": 1796334120,
       "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
       "sources": {
         "promise": "https://li.quest/v1/status?txHash=0xe8aaa65155d5093fd722f1e9499769ce476ca8bc87734eef520f07629394d06c",
@@ -118,7 +118,7 @@
     "REFUNDED_BSC": {
       "chain": 56,
       "decimals": 18,
-      "evidence": "f07c8d93049965d732dbad808332e7c59b1b7ce71d9658187014ea4e9051fc23",
+      "evidence": "232ff4b482719406e2270191e9cd1ee3971c51092220f8a9b10c3cb4d716f9b2",
       "lifi_status": "DONE",
       "lifi_substatus": "REFUNDED",
       "received": "5209866123208311064",
@@ -130,7 +130,7 @@
       "verdict": "REFUNDED",
       "why": "LI.FI refunded the transfer and the refund receipt shows 5209866123208311064 paid back to the sender.",
       "tx": "0x27d72c6c1340e950869188846f8c5a67dc7bd341c4c23289dfe9db1953e115f9",
-      "ruled_at": 1795711636,
+      "ruled_at": 1796334144,
       "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
       "sources": {
         "promise": "https://li.quest/v1/status?txHash=0x27d72c6c1340e950869188846f8c5a67dc7bd341c4c23289dfe9db1953e115f9",
@@ -144,32 +144,32 @@
   "txs": [
     {
       "label": "rule DELIVERED_BASE_ARB",
-      "hash": "0xd2b0e923c4c64222b2de63305d89b5492b520da6ed11138646a6d4b4b8bd1c0f"
+      "hash": "0x1f0db09d1e53542c270522a53226438b1e3697bcaad2f6202b5c7102b6b6f9fb"
     },
     {
       "label": "rule DELIVERED_BSC_ETH",
-      "hash": "0xdee6a3e174bc0f3b138e5d3b076b422ef98d4503641ba3890fab6b60637fa779"
+      "hash": "0x8cd40eaa0f4515df8362104e5f49b793b1f11a87c345fb285c82ad03484c22fa"
     },
     {
       "label": "rule REFUNDED_BSC",
-      "hash": "0x59e7c5ca6b626b17643de64483f78392448bcea7954b3c85b74be0c8874b5a70"
+      "hash": "0xe92f70cdce1450b439c0efbf93dcbd033b977c75481d0c25d47c71345ede9cf6"
     },
     {
       "label": "rule UNKNOWN",
-      "hash": "0x2e1d1edc21c581c456ecc21bef2104c660e1c9e8947f933225593c36f8d46b2c"
+      "hash": "0x782c988e1201b75eb3c925c29e2a1f4d403c2de9aff616c87df0685de95c5eb7"
     },
     {
       "label": "rule FOREIGN",
-      "hash": "0xdb765d9a031adf3c874e1e8daa2dfc0d4153cbdb435891404e3a5be538dbede6"
+      "hash": "0xb621d2157af453c7848e50d8b8ff563795b718e7d766ee174d243f92a1ea2531"
     },
     {
       "label": "rule again",
-      "hash": "0x8e9a1978a8fadffee1e7d403957ee391ffae049084327a017615a7e9a641a65e"
+      "hash": "0xfef9e9a3264bf5c00fb4c8fca3525203aafc4220668f81b1bdbdde190e2d2319"
     }
   ],
   "transcript": [
     "Landfall, proven on GenLayer Bradbury with real mainnet LI.FI transfers",
-    "  court 0x020892a266DbF5c06609F76D3b0589B1F4BaDd59 | asked by pchg 0xbdb591cddd787956a4fb17a8f4c325366525efd2 | the promise: LI.FI's status record; the delivery: two RPCs per chain",
+    "  court 0x4ADBbA94778Dc2eee200021300fCD405b9CBa391 | asked by pchg 0xbdb591cddd787956a4fb17a8f4c325366525efd2 | the promise: LI.FI's status record; the delivery: two RPCs per chain",
     "\nrulings",
     "  PASS  Base -> Arbitrum USDC via Layerswap: DELIVERED, wanted DELIVERED | The recipient received 5108719 of the quoted token, at least the 5059658 LI.FI quoted as the minimum.",
     "  PASS  BSC -> Ethereum USDT via LI.FI Intents: DELIVERED, wanted DELIVERED | The recipient received 501013527 of the quoted token, at least the 496003392 LI.FI quoted as the minimum.",

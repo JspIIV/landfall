@@ -1,11 +1,20 @@
 {
   "network": "genlayer testnet bradbury phase 3",
-  "address": "0x020892a266DbF5c06609F76D3b0589B1F4BaDd59",
-  "tx": "0x75eef27154c032fe502e639793191ac610c9139c9b0683c48370f9693dfd2119",
+  "address": "0x4ADBbA94778Dc2eee200021300fCD405b9CBa391",
+  "tx": "0x87ccf32ef13cb964f8aa6453bb9be09a4c60df60508176687fc9911ff1da2dc5",
   "deployer": "0xBdB591cDdd787956a4fB17a8f4C325366525EfD2",
-  "deployed_at": "2026-11-26T16:46:36.826Z",
-  "explorer": "https://scan.bradbury.genlayer.com/address/0x020892a266DbF5c06609F76D3b0589B1F4BaDd59",
+  "deployed_at": "2026-12-03T21:41:21.621Z",
+  "explorer": "https://scan.bradbury.genlayer.com/address/0x4ADBbA94778Dc2eee200021300fCD405b9CBa391",
   "previous": [
+    {
+      "network": "genlayer testnet bradbury phase 3",
+      "address": "0x020892a266DbF5c06609F76D3b0589B1F4BaDd59",
+      "tx": "0x75eef27154c032fe502e639793191ac610c9139c9b0683c48370f9693dfd2119",
+      "deployer": "0xBdB591cDdd787956a4fB17a8f4C325366525EfD2",
+      "deployed_at": "2026-11-26T16:46:36.826Z",
+      "explorer": "https://scan.bradbury.genlayer.com/address/0x020892a266DbF5c06609F76D3b0589B1F4BaDd59",
+      "why_replaced": "Its validators compared only the verdict and the evidence digest, never that the digest matched the ruling, so a leader could keep both while changing a stored field. Validators now compare the whole ruling with their own reading, the digest covers every field, and the contract checks the agreed ruling against its digest before storing it. Its proof is kept in results/before_binding/."
+    },
     {
       "network": "genlayer testnet bradbury phase 2",
       "address": "0x2636B27D28c52Ae2F578DACA201E7c9d70318006",

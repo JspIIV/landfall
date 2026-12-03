@@ -260,6 +260,45 @@ def unit():
     w2.post = flaky
     check_("a validator that reads a different receipt than the leader fails the round", fails(lambda: c2.rule(H(50))) and J(c2.verdict(H(50)))["exists"] is False)
 
+    print("\na leader that keeps the verdict but changes what is stored")
+    m3, gl3 = load()
+    gl3.nondet.web.lifi[H(60)] = (200, record())
+    for u in (A, B):
+        gl3.nondet.web.receipts[(u, H(2))] = receipt([(USDC_ARB, "0x" + "cc" * 20, BOB, 5108719)])
+    honest = m3.check(H(60))
+    real = gl3.vm.run_nondet
+
+    def lying(change, redigest):
+        def round_(lead, agree):
+            told = change(dict(lead()))
+            if redigest:
+                told["evidence"] = m3.evidence(H(60), told)
+            if not agree(gl3.vm.Return(told)):
+                raise RoundFailed("validators did not agree")
+            return told
+        return round_
+
+    for label, change in (("the amount received", lambda r: dict(r, received=str(int(r["received"]) * 10))),
+                          ("the quoted minimum", lambda r: dict(r, promised_min="1")),
+                          ("the recipient", lambda r: dict(r, to=ALICE)),
+                          ("the token", lambda r: dict(r, token="0x" + "dd" * 20)),
+                          ("the chain", lambda r: dict(r, chain=56)),
+                          ("the receiving transaction", lambda r: dict(r, receiving_tx=H(3))),
+                          ("LI.FI's status", lambda r: dict(r, lifi_substatus="PARTIAL")),
+                          ("the stated reason", lambda r: dict(r, why="paid in full")),
+                          ("an extra field", lambda r: dict(r, refund_to=ALICE))):
+        for redigest in (False, True):
+            c3 = fresh(m3)
+            gl3.vm.run_nondet = lying(change, redigest)
+            refused = fails(lambda: c3.rule(H(60)))
+            gl3.vm.run_nondet = real
+            check_("a DELIVERED leader changing " + label + (", with a digest recomputed to match," if redigest else " under the honest digest")
+                   + " is voted down and nothing is stored", refused and J(c3.verdict(H(60)))["exists"] is False)
+    c3 = fresh(m3)
+    stored = J(c3.rule(H(60))) and J(c3.verdict(H(60)))
+    check_("an honest leader's ruling is stored, and its digest is recomputable from the stored fields",
+           stored["verdict"] == "DELIVERED" and m3.evidence(H(60), {k: v for k, v in stored.items() if k not in ("tx", "ruled_at", "by", "sources")}) == honest["evidence"])
+
     pol = J(c.policy())
     check_("the policy names both sources and says no model is asked", "LI.FI" in pol["promise"] and "two independent RPCs" in pol["delivery"] and pol["model"].startswith("none"))
     pg = J(c.page(0, 3))

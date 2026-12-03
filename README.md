@@ -10,7 +10,7 @@ An agent pays across chains through LI.FI and the other side says the money neve
 only record of what happened is LI.FI's status page, and nothing on chain can read it, so a contract that waits on a
 cross-chain payment has to take somebody's word. Landfall turns that record into a ruling other contracts can gate on.
 
-- **The court (GenLayer Bradbury):** [`0x020892a266DbF5c06609F76D3b0589B1F4BaDd59`](https://scan.bradbury.genlayer.com/address/0x020892a266DbF5c06609F76D3b0589B1F4BaDd59)
+- **The court (GenLayer Bradbury):** [`0x4ADBbA94778Dc2eee200021300fCD405b9CBa391`](https://scan.bradbury.genlayer.com/address/0x4ADBbA94778Dc2eee200021300fCD405b9CBa391)
 - **Moved to Bradbury Phase 3 on 2026-11-26.** GenLayer moved its testnet to Phase 3 on 2026-11-25, and courts on Phase 2
   can no longer give new rulings. The court was deployed again with the same code (only the runner line changed) and
   proven again. The Phase 2 address is kept in `deployment.json` (`previous`), its proof in `results/phase2/`.
@@ -23,7 +23,7 @@ cross-chain payment has to take somebody's word. Landfall turns that record into
 anybody ──rule(source tx hash)──▶ Landfall (GenLayer)
             ├─ the promise:  li.quest/v1/status?txHash=…   quoted chain, token, recipient, toAmountMin, receiving tx
             └─ the delivery: eth_getTransactionReceipt(receiving tx) on that chain, from two independent RPCs
-         every validator repeats both reads and must reach the same verdict and evidence digest
+         every validator repeats both reads and must reach the same ruling, field for field
 other contracts ──verdict(tx) / delivered(tx)──▶ the stored ruling
 ```
 
@@ -44,7 +44,8 @@ the court cannot check it (`UNCHECKABLE`: a chain it does not read, a native-coi
 two RPCs disagree (`SPLIT`), or when a source cannot be read (`UNREADABLE`).
 
 **No model is asked anything.** The verdict is arithmetic over two sources nobody in the dispute controls, summed in
-code from the receipt's ERC-20 `Transfer` events, and every validator must reach the same verdict and evidence digest.
+code from the receipt's ERC-20 `Transfer` events, and every validator must reach the same ruling, field for field: verdict, recipient, token, amount received,
+quoted minimum and reason, with an evidence digest over all of them.
 
 Chains read: Ethereum, Optimism, BSC, Polygon, Base and Arbitrum, each through two RPC operators.
 
@@ -57,7 +58,11 @@ Chains read: Ethereum, Optimism, BSC, Polygon, Base and Arbitrum, each through t
 - **A missing receipt is not a failure.** A pruned or lagging free RPC is not evidence, so a delivery LI.FI names but the
   chain does not show yet is `PENDING`, never `NOT_DELIVERED`.
 - **A ruling is final.** Asking again about a ruled transfer changes nothing.
-- **Anyone can recheck it.** Each ruling stores the sources it read and an evidence digest of what the round agreed.
+- **Every stored field is agreed, not only the verdict.** Each validator compares the leader's whole ruling with its
+  own reading, the digest covers every field, and the contract checks the agreed ruling against it before storing. A
+  leader that keeps DELIVERED and its digest but changes `received`, `promised_min` or the recipient is voted down; the
+  unit tests try each field.
+- **Anyone can recheck it.** Each ruling stores the sources it read and an evidence digest of the whole ruling.
 
 ## Proven on Bradbury, with real mainnet transfers
 
@@ -65,26 +70,29 @@ Chains read: Ethereum, Optimism, BSC, Polygon, Base and Arbitrum, each through t
 
 | Case | Source tx | Court (Bradbury) | Verdict |
 |---|---|---|---|
-| Base to Arbitrum USDC, via Layerswap | [`0xfdd076c9`](https://basescan.org/tx/0xfdd076c93d0659d442df7f707f722eac6554c911f3773ca0a5ad3338a93c2355) | [`0xd2b0e923`](https://scan.bradbury.genlayer.com/tx/0xd2b0e923c4c64222b2de63305d89b5492b520da6ed11138646a6d4b4b8bd1c0f) | **DELIVERED**: 5.108719 USDC against a 5.059658 minimum |
-| BSC to Ethereum USDT, via LI.FI Intents | [`0xe8aaa651`](https://bscscan.com/tx/0xe8aaa65155d5093fd722f1e9499769ce476ca8bc87734eef520f07629394d06c) | [`0xdee6a3e1`](https://scan.bradbury.genlayer.com/tx/0xdee6a3e174bc0f3b138e5d3b076b422ef98d4503641ba3890fab6b60637fa779) | **DELIVERED**: 501.013527 USDT against a 496.003392 minimum |
-| a BSC transfer LI.FI refunded | [`0x27d72c6c`](https://bscscan.com/tx/0x27d72c6c1340e950869188846f8c5a67dc7bd341c4c23289dfe9db1953e115f9) | [`0x59e7c5ca`](https://scan.bradbury.genlayer.com/tx/0x59e7c5ca6b626b17643de64483f78392448bcea7954b3c85b74be0c8874b5a70) | **REFUNDED**: the refund receipt pays the sender back |
-| a hash LI.FI never saw | | [`0x2e1d1edc`](https://scan.bradbury.genlayer.com/tx/0x2e1d1edc21c581c456ecc21bef2104c660e1c9e8947f933225593c36f8d46b2c) | nothing stored |
-| a LI.FI transaction id, answered with a transfer it did not start | | [`0xdb765d9a`](https://scan.bradbury.genlayer.com/tx/0xdb765d9a031adf3c874e1e8daa2dfc0d4153cbdb435891404e3a5be538dbede6) | nothing stored |
-| asking again about a ruled transfer | | [`0x8e9a1978`](https://scan.bradbury.genlayer.com/tx/0x8e9a1978a8fadffee1e7d403957ee391ffae049084327a017615a7e9a641a65e) | the ruling stays as it was |
+| Base to Arbitrum USDC, via Layerswap | [`0xfdd076c9`](https://basescan.org/tx/0xfdd076c93d0659d442df7f707f722eac6554c911f3773ca0a5ad3338a93c2355) | [`0x1f0db09d`](https://scan.bradbury.genlayer.com/tx/0x1f0db09d1e53542c270522a53226438b1e3697bcaad2f6202b5c7102b6b6f9fb) | **DELIVERED**: 5.108719 USDC against a 5.059658 minimum |
+| BSC to Ethereum USDT, via LI.FI Intents | [`0xe8aaa651`](https://bscscan.com/tx/0xe8aaa65155d5093fd722f1e9499769ce476ca8bc87734eef520f07629394d06c) | [`0x8cd40eaa`](https://scan.bradbury.genlayer.com/tx/0x8cd40eaa0f4515df8362104e5f49b793b1f11a87c345fb285c82ad03484c22fa) | **DELIVERED**: 501.013527 USDT against a 496.003392 minimum |
+| a BSC transfer LI.FI refunded | [`0x27d72c6c`](https://bscscan.com/tx/0x27d72c6c1340e950869188846f8c5a67dc7bd341c4c23289dfe9db1953e115f9) | [`0xe92f70cd`](https://scan.bradbury.genlayer.com/tx/0xe92f70cdce1450b439c0efbf93dcbd033b977c75481d0c25d47c71345ede9cf6) | **REFUNDED**: the refund receipt pays the sender back |
+| a hash LI.FI never saw | | [`0x782c988e`](https://scan.bradbury.genlayer.com/tx/0x782c988e1201b75eb3c925c29e2a1f4d403c2de9aff616c87df0685de95c5eb7) | nothing stored |
+| a LI.FI transaction id, answered with a transfer it did not start | | [`0xb621d215`](https://scan.bradbury.genlayer.com/tx/0xb621d2157af453c7848e50d8b8ff563795b718e7d766ee174d243f92a1ea2531) | nothing stored |
+| asking again about a ruled transfer | | [`0xfef9e9a3`](https://scan.bradbury.genlayer.com/tx/0xfef9e9a3264bf5c00fb4c8fca3525203aafc4220668f81b1bdbdde190e2d2319) | the ruling stays as it was |
 
 Around them: `delivered()` is true for the DELIVERED transfer and false for the refunded one and for one never ruled;
-the ruling records LI.FI's quoted minimum, what arrived and both RPCs it read; it carries an evidence digest; and the
-court lists exactly the three rulings. All 12 checks pass.
+the ruling records LI.FI's quoted minimum, what arrived and both RPCs it read; it carries an evidence digest of the whole ruling; and
+the court lists exactly the three rulings. All 12 checks pass.
 
 `node scripts/verify.mjs` needs no keys: it compares the deployed source with `contracts/landfall.py` byte for byte
-(MATCH) and reads the status of every transaction above (all finalized).
+(MATCH) and reads the status of every transaction above.
 
 ## Tests
 
-`python tests/landfall_rules.py`: 32 checks through the real contract code against a stub of the runtime that serves
+`python tests/landfall_rules.py`: 51 checks through the real contract code against a stub of the runtime that serves
 LI.FI records and receipts, covering every verdict and every no-ruling state, the foreign-record trap, RPCs that
 disagree, missing receipts, native coins, refunds that pay nothing, a validator that reads a different receipt from
-the leader, finality and paging. `python tests/landfall_rules.py --live` runs the same code against the real LI.FI API
+the leader, finality and paging, and a leader that keeps DELIVERED and its digest (or a digest recomputed to
+match) while changing the amount received, the quoted minimum, the recipient, the token, the chain, the receiving
+transaction, LI.FI's status or the reason, or adding a field: each is voted down and nothing is stored, while an honest
+ruling stores and its digest recomputes from the stored fields. `python tests/landfall_rules.py --live` runs the same code against the real LI.FI API
 and the real RPCs.
 
 ## Use it from another contract
